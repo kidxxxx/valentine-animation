@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Anime Valentine</title>
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at bottom, #3b005a, #0a0015);
+  overflow: hidden;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  position: relative;
+}
+
+/* Glow ground */
+.glow {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35vh;
+  background: radial-gradient(circle, rgba(255,100,255,0.35), transparent);
+  filter: blur(30px);
+}
+
+/* Valentine Text */
+.valentine-text {
+  position: absolute;
+  top: 5vh;
+  width: 100%;
+  text-align: center;
+  color: #ffd6ff;
+  font-size: 8vw; /* responsive for mobile */
+  font-weight: bold;
+  text-shadow: 0 0 3vw #ff9bff, 0 0 6vw #ff00ff;
+}
+
+/* Couple silhouettes */
+.couple {
+  position: absolute;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50vw; /* responsive width */
+  opacity: 0.7;
+}
+
+/* Tulips */
+.tulip {
+  position: absolute;
+  bottom: -35vh;
+  transform: translateX(-50%);
+  animation: rise 10s ease-out forwards, sway 5s ease-in-out infinite;
+}
+
+.stem {
+  width: 2vw;
+  height: 32vh;
+  background: linear-gradient(#0b4f2a, #5cff9a);
+  border-radius: 1vw;
+  margin: auto;
+}
+
+.leaf {
+  position: absolute;
+  width: 14vw;
+  height: 4.5vh;
+  background: #2ecc71;
+  border-radius: 50%;
+  top: 17vh;
+  transform-origin: left center;
+  opacity: 0;
+  animation: leafGrow 6s ease forwards;
+}
+
+.leaf.right { transform-origin: right center; }
+
+svg {
+  width: 18vw;
+  position: absolute;
+  top: -16vh;
+  left: -8.6vw;
+}
+
+.petal {
+  transform-origin: 10vw 15vh;
+  transform: scaleY(0.15);
+  animation: bloom 8s ease-in-out forwards;
+}
+
+.petal.left { animation-delay: 2s; }
+.petal.right { animation-delay: 2.5s; }
+.petal.back { animation-delay: 3s; }
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: #ff5cff;
+  font-size: 5vw;
+  animation: floatUp 8s linear infinite;
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  width: 0.8vw;
+  height: 0.8vw;
+  background: white;
+  border-radius: 50%;
+  animation: floatUp 6s linear infinite;
+}
+
+/* Animations */
+@keyframes rise { to { bottom: 14vh; } }
+@keyframes sway {
+  0%,100% { transform: translateX(-50%) rotate(-1deg); }
+  50% { transform: translateX(-50%) rotate(2deg); }
+}
+@keyframes leafGrow { to { opacity: 1; transform: rotate(30deg); } }
+@keyframes bloom { to { transform: scaleY(1) rotate(25deg); } }
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-30vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<!-- Valentine Text -->
+<div class="valentine-text">
+  <div id="typed"></div>
+  <div id="signature"></div>
+</div>
+
+<!-- Anime Couple Silhouette (SVG) -->
+<svg class="couple" viewBox="0 0 800 400">
+  <path d="M250 300 C200 200,200 150,250 120 C300 150,300 200,250 300" fill="black"/>
+  <path d="M350 300 C400 200,400 150,350 120 C300 150,300 200,350 300" fill="black"/>
+  <path d="M250 120 C260 80,300 80,310 120" fill="black"/>
+  <path d="M350 120 C340 80,300 80,290 120" fill="black"/>
+</svg>
+
+<!-- Tulip Template -->
+<div class="tulip" id="tulip-template">
+  <div class="stem"></div>
+  <div class="leaf"></div>
+  <div class="leaf right" style="right:-14vw; animation-delay:1s;"></div>
+
+  <svg viewBox="0 0 200 200">
+    <path class="petal back" d="M100 40 C140 100, 130 170, 100 180 C70 170, 60 100, 100 40" fill="#6f00ff"/>
+    <path class="petal left" d="M100 40 C60 90, 40 150, 80 180 C100 160, 100 120, 100 40" fill="#a64dff"/>
+    <path class="petal right" d="M100 40 C140 90, 160 150, 120 180 C100 160, 100 120, 100 40" fill="#c77dff"/>
+  </svg>
+</div>
+
+<script>
+// Typewriter text
+const text = "Happy Valentine’s Day";
+const signature = "Love.";
+let i = 0;
+
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typed").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 100);
+  } else {
+    setTimeout(() => {
+      document.getElementById("signature").innerHTML = signature;
+    }, 800);
+  }
+}
+setTimeout(typeText, 1000);
+
+// 3 Tulips
+[35, 50, 65].forEach((pos, i) => {
+  const t = document.getElementById("tulip-template").cloneNode(true);
+  t.style.left = pos + "%";
+  t.style.animationDelay = i * 1.5 + "s";
+  document.body.appendChild(t);
+});
+
+// Hearts
+for (let i = 0; i < 40; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random() * 100 + "%";
+  h.style.top = Math.random() * 100 + "%";
+  h.style.animationDuration = 5 + Math.random()*8 + "s";
+  document.body.appendChild(h);
+}
+
+// Sparkles
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.animationDuration = 4 + Math.random()*6 + "s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
